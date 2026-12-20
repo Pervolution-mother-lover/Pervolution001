@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pervolution - AI Fitness Coach | โปรแกรมเวทเทรนนิ่ง สารอาหาร และบันทึกการซ้อม</title>
+    <meta name="description" content="Pervolution โค้ชเวทเทรนนิ่ง AI ช่วยสร้างโปรแกรมฝึก คำนวณสารอาหาร แนะนำซัพพลีเมนต์ บันทึกการซ้อมพร้อมกราฟ และแชทถามโค้ช Tyler">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#e10600">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="th_TH">
+    <meta property="og:title" content="Pervolution - AI Fitness Coach">
+    <meta property="og:description" content="สร้างโปรแกรมเวทเทรนนิ่ง คำนวณสารอาหาร และบันทึกการซ้อม พร้อมโค้ช AI Tyler">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pervolution","applicationCategory":"HealthApplication","inLanguage":"th","description":"โค้ชเวทเทรนนิ่ง AI สร้างโปรแกรมฝึก คำนวณสารอาหาร และบันทึกการซ้อม"}</script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="extras.css">
+    <link rel="stylesheet" href="theme.css">
+    <style>html{scroll-behavior:smooth;scroll-padding-top:70px}</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>🏋️ Pervolution</h1>
+            <nav>
+                <a href="#program">โปรแกรมฝึก</a>
+                <a href="#nutrition">สารอาหาร</a>
+                <a href="#bodyfat">Body Fat</a>
+                <a href="#supplement">Supplement</a>
+                <a href="#gyms">ยิมใกล้บ้าน</a>
+                <a href="#log">บันทึกซ้อม</a>
+                <a href="#coach">แชทโค้ช</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-art">
+            <svg viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ภาพเงาบาร์เบลสีแดงบนพื้นหลังดำ">
+                <rect width="1200" height="420" fill="none"/>
+                <g opacity=".12" stroke="#fff" stroke-width="2"><path d="M0 340H1200M0 380H1200"/></g>
+                <g transform="translate(560 210)">
+                    <rect x="-20" y="-9" width="600" height="18" rx="9" fill="#d4d4d4"/>
+                    <rect x="40" y="-95" width="26" height="190" rx="6" fill="#e10600"/>
+                    <rect x="72" y="-75" width="20" height="150" rx="5" fill="#fff"/>
+                    <rect x="98" y="-55" width="16" height="110" rx="4" fill="#e10600"/>
+                    <rect x="470" y="-95" width="26" height="190" rx="6" fill="#e10600"/>
+                    <rect x="444" y="-75" width="20" height="150" rx="5" fill="#fff"/>
+                    <rect x="422" y="-55" width="16" height="110" rx="4" fill="#e10600"/>
+                </g>
+                <path d="M0 420L200 300 360 360 520 270 700 380 900 290 1200 400V420Z" fill="#000" opacity=".55"/>
+            </svg>
+            <div class="hero-copy">
+                <h2>No Pain.<br><em>No Gain.</em></h2>
+                <p>🤖 AI Coach Tyler พร้อมช่วยคุณ! โค้ชเวทเทรนนิ่ง ออกแบบโปรแกรมเฉพาะบุคคล</p>
+            </div>
+        </div>
+        <div class="ticker" aria-hidden="true"><div>
+            <span>Stronger every day</span>•<span>Earn your body</span>•<span>Discipline beats motivation</span>•<span>One more rep</span>•<span>No excuses</span>•
+            <span>Stronger every day</span>•<span>Earn your body</span>•<span>Discipline beats motivation</span>•<span>One more rep</span>•<span>No excuses</span>•
+        </div></div>
+    </section>
+
+    <!-- Program Section -->
+    <section id="program" class="section">
+        <div class="container">
+            <h2>💪 โปรแกรมตารางฝึก</h2>
+            <form id="program-form" class="form">
+                <div class="form-group">
+                    <label for="goal">เป้าหมาย:</label>
+                    <select id="goal" required>
+                        <option value="">-- เลือกเป้าหมาย --</option>
+                        <option value="strength">เพิ่มแรง (Strength)</option>
+                        <option value="hypertrophy">เพิ่มกล้ามเนื้อ (Hypertrophy)</option>
+                        <option value="cut">ลดไขมัน (Cut)</option>
+                        <option value="maintain">รักษาสภาพ (Maintain)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="experience">ประสบการณ์:</label>
+                    <select id="experience" required>
+                        <option value="">-- เลือก --</option>
+                        <option value="beginner">เริ่มต้น (Beginner)</option>
+                        <option value="intermediate">ปานกลาง (Intermediate)</option>
+                        <option value="advanced">ขั้นสูง (Advanced)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="days-per-week">วันที่ซ้อม:</label>
+                    <select id="days-per-week" required>
+                        <option value="">-- เลือก --</option>
+                        <option value="2">2 วัน/สัปดาห์</option>
+                        <option value="3">3 วัน/สัปดาห์</option>
+                        <option value="4">4 วัน/สัปดาห์</option>
+                        <option value="5">5 วัน/สัปดาห์</option>
+                        <option value="6">6 วัน/สัปดาห์</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">สร้างโปรแกรม</button>
+            </form>
+            <div id="program-result" class="result" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Nutrition Section -->
+    <section id="nutrition" class="section">
+        <div class="container">
+            <h2>🥗 สารอาหาร</h2>
+            <form id="nutrition-form" class="form">
+                <div class="form-group">
+                    <label for="weight">น้ำหนักตัว (kg):</label>
+                    <input type="number" id="weight" placeholder="เช่น 70" min="30" max="300" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="nutrition-goal">เป้าหมาย:</label>
+                    <select id="nutrition-goal" required>
+                        <option value="">-- เลือก --</option>
+                        <option value="cut">ลดไขมัน (Cut)</option>
+                        <option value="gain">เพิ่มกล้ามเนื้อ (Gain)</option>
+                        <option value="maintain">รักษาสภาพ (Maintain)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">คำนวณสารอาหาร</button>
+            </form>
+            <div id="nutrition-result" class="result" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Body Fat Section -->
+    <section id="bodyfat" class="section">
+        <div class="container">
+            <h2>📸 Body Fat Analysis</h2>
+            <form id="bodyfat-form" class="form">
+                <div class="form-group">
+                    <label for="photo-upload">อัพโหลดรูป:</label>
+                    <input type="file" id="photo-upload" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn btn-primary">วิเคราะห์ Body Fat</button>
+            </form>
+            <div id="bodyfat-result" class="result" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Supplement Section -->
+    <section id="supplement" class="section">
+        <div class="container">
+            <h2>💊 Supplement</h2>
+            <form id="supplement-form" class="form">
+                <div class="form-group">
+                    <label for="supplement-goal">เป้าหมาย:</label>
+                    <select id="supplement-goal" required>
+                        <option value="">-- เลือก --</option>
+                        <option value="muscle">เพิ่มกล้ามเนื้อ</option>
+                        <option value="recovery">ฟื้นฟูร่างกาย</option>
+                        <option value="energy">พลังงาน</option>
+                        <option value="fat-loss">ลดไขมัน</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">แนะนำ Supplement</button>
+            </form>
+            <div id="supplement-result" class="result" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Gyms Section -->
+    <section id="gyms" class="section">
+        <div class="container">
+            <h2>🏋️‍♂️ ยิมใกล้บ้าน</h2>
+            <form id="gym-form" class="form">
+                <div class="form-group">
+                    <label for="gym-search">ค้นหาโดยชื่อ:</label>
+                    <input type="text" id="gym-search" placeholder="เช่น Fitness First, Anytime Fitness">
+                </div>
+                <button type="submit" class="btn btn-primary">ค้นหา</button>
+            </form>
+            <div id="gyms-result" class="result" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Workout Log Section -->
+    <section id="log" class="section">
+        <div class="container">
+            <h2>📒 บันทึกการซ้อม</h2>
+            <form id="log-form" class="form">
+                <div class="x-grid">
+                    <div><label for="log-date">วันที่</label><input type="date" id="log-date" required></div>
+                    <div><label for="log-exercise">ท่า</label><input type="text" id="log-exercise" list="exercise-list" placeholder="เช่น Squat" required><datalist id="exercise-list"></datalist></div>
+                    <div><label for="log-weight">น้ำหนัก (kg)</label><input type="number" id="log-weight" min="0" max="1000" step="0.5" required></div>
+                    <div><label for="log-reps">ครั้ง</label><input type="number" id="log-reps" min="1" max="100" required></div>
+                    <div><label for="log-sets">เซ็ต</label><input type="number" id="log-sets" min="1" max="30" value="3" required></div>
+                </div>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </form>
+            <div class="x-stats" id="log-stats"></div>
+            <label for="log-filter" class="x-muted">ดูกราฟของท่า (1RM โดยประมาณ)</label>
+            <select id="log-filter"></select>
+            <canvas id="log-chart" width="640" height="240" aria-label="กราฟ 1RM โดยประมาณ"></canvas>
+            <div id="log-list"></div>
+            <p class="x-muted">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์จะหายไป</p>
+        </div>
+    </section>
+
+    <!-- Coach Chat Section -->
+    <section id="coach" class="section">
+        <div class="container">
+            <h2>💬 แชทกับโค้ช Tyler</h2>
+            <div id="chat-box" class="x-chat-box" aria-live="polite"></div>
+            <form id="chat-form" class="x-chat-row">
+                <textarea id="chat-input" rows="2" placeholder="พิมพ์คำถาม (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)"></textarea>
+                <button type="submit" id="chat-send" class="btn btn-primary">ส่ง</button>
+            </form>
+            <label class="x-muted"><input type="checkbox" id="chat-use-ctx" checked> ให้ Tyler เห็นโปรไฟล์และประวัติการซ้อมของคุณ เพื่อตอบตรงตัวขึ้น</label>
+            <details class="x-settings">
+                <summary>ตั้งค่าโมเดล</summary>
+                <label for="chat-url">Endpoint (Ollama)</label>
+                <input type="text" id="chat-url">
+                <label for="chat-model">ชื่อโมเดล</label>
+                <input type="text" id="chat-model">
+            </details>
+            <p class="x-muted">Tyler เป็น AI ให้คำแนะนำทั่วไป ไม่ใช่คำแนะนำทางการแพทย์ หากเจ็บปวดผิดปกติควรพบแพทย์</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Pervolution - AI Fitness Coach by Tyler</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="extras.js"></script>
+</body>
+</html>
