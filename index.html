@@ -4,14 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pervolution - AI Fitness Coach | โปรแกรมเวทเทรนนิ่ง สารอาหาร และบันทึกการซ้อม</title>
-    <meta name="description" content="Pervolution โค้ชเวทเทรนนิ่ง AI ช่วยสร้างโปรแกรมฝึก คำนวณสารอาหาร แนะนำซัพพลีเมนต์ บันทึกการซ้อมพร้อมกราฟ และแชทถามโค้ช Tyler">
+    <meta name="description" content="Pervolution ช่วยสร้างโปรแกรมเวทเทรนนิ่ง คำนวณสารอาหาร ประเมิน Body Fat แนะนำซัพพลีเมนต์ และบันทึกการซ้อมพร้อมกราฟความก้าวหน้า ใช้ฟรี">
+    <link rel="canonical" href="https://pervolution001.vercel.app/">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#e10600">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pervolution001.vercel.app/">
+    <meta property="og:site_name" content="Pervolution">
     <meta property="og:locale" content="th_TH">
     <meta property="og:title" content="Pervolution - AI Fitness Coach">
-    <meta property="og:description" content="สร้างโปรแกรมเวทเทรนนิ่ง คำนวณสารอาหาร และบันทึกการซ้อม พร้อมโค้ช AI Tyler">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pervolution","applicationCategory":"HealthApplication","inLanguage":"th","description":"โค้ชเวทเทรนนิ่ง AI สร้างโปรแกรมฝึก คำนวณสารอาหาร และบันทึกการซ้อม"}</script>
+    <meta property="og:description" content="สร้างโปรแกรมเวทเทรนนิ่ง คำนวณสารอาหาร ประเมิน Body Fat และบันทึกการซ้อม">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pervolution","applicationCategory":"HealthApplication","inLanguage":"th","url":"https://pervolution001.vercel.app/","description":"สร้างโปรแกรมเวทเทรนนิ่ง คำนวณสารอาหาร ประเมิน Body Fat และบันทึกการซ้อม"}</script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="extras.css">
@@ -30,7 +33,7 @@
                 <a href="#supplement">Supplement</a>
                 <a href="#gyms">ยิมใกล้บ้าน</a>
                 <a href="#log">บันทึกซ้อม</a>
-                <a href="#coach">แชทโค้ช</a>
+                <a href="#coach" id="nav-coach" hidden>แชทโค้ช</a>
             </nav>
         </div>
     </header>
@@ -229,7 +232,7 @@
     </section>
 
     <!-- Coach Chat Section -->
-    <section id="coach" class="section">
+    <section id="coach" class="section" hidden>
         <div class="container">
             <h2>💬 แชทกับโค้ช Tyler</h2>
             <div id="chat-box" class="x-chat-box" aria-live="polite"></div>

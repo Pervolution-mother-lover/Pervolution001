@@ -5,6 +5,11 @@
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
+  // Chat needs a local Ollama server, so it is only shown when running on this computer
+  if (["localhost", "127.0.0.1", ""].includes(location.hostname)) {
+    $("coach").hidden = false;
+    $("nav-coach").hidden = false;
+  }
   const mk = (tag, text, cls) => {
     const n = document.createElement(tag);
     if (text != null) n.textContent = text;
