@@ -131,13 +131,39 @@
     <!-- Body Fat Section -->
     <section id="bodyfat" class="section">
         <div class="container">
-            <h2>📸 Body Fat Analysis</h2>
+            <h2>📏 ประเมิน Body Fat</h2>
             <form id="bodyfat-form" class="form">
                 <div class="form-group">
-                    <label for="photo-upload">อัพโหลดรูป:</label>
-                    <input type="file" id="photo-upload" accept="image/*" required>
+                    <label for="bf-sex">เพศ:</label>
+                    <select id="bf-sex" required>
+                        <option value="">-- เลือก --</option>
+                        <option value="male">ชาย</option>
+                        <option value="female">หญิง</option>
+                    </select>
                 </div>
-                <button type="submit" class="btn btn-primary">วิเคราะห์ Body Fat</button>
+                <div class="form-group">
+                    <label for="bf-height">ส่วนสูง (cm):</label>
+                    <input type="number" id="bf-height" min="120" max="230" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="bf-neck">รอบคอ (cm):</label>
+                    <input type="number" id="bf-neck" min="20" max="80" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="bf-waist">รอบเอว ระดับสะดือ (cm):</label>
+                    <input type="number" id="bf-waist" min="40" max="200" step="0.1" required>
+                </div>
+                <div class="form-group" id="bf-hip-group" hidden>
+                    <label for="bf-hip">รอบสะโพก ตรงจุดกว้างสุด (cm):</label>
+                    <input type="number" id="bf-hip" min="50" max="200" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="photo-upload">รูปถ่าย (ไม่บังคับ):</label>
+                    <input type="file" id="photo-upload" accept="image/*">
+                    <small>ใช้ดูเปรียบเทียบความก้าวหน้าด้วยตาเท่านั้น รูปไม่ถูกอัปโหลดออกจากเครื่องของคุณ</small>
+                    <img id="bf-preview" alt="ตัวอย่างรูปที่เลือก" hidden>
+                </div>
+                <button type="submit" class="btn btn-primary">คำนวณ Body Fat</button>
             </form>
             <div id="bodyfat-result" class="result" aria-live="polite"></div>
         </div>
