@@ -39,7 +39,8 @@
   let tab = "today", editing = false, draft = {}, apiMode = "unknown", deferredPrompt = null;
 
   /* ---------- dates / labels ---------- */
-  const iso = d => d.toLocaleDateString("en-CA");
+  const pad2 = n => String(n).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   const addDays = (s, n) => { const d = new Date(s + "T00:00:00"); d.setDate(d.getDate() + n); return iso(d); };
   const diffDays = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
   const thDate = s => new Date(s + "T00:00:00").toLocaleDateString("th-TH", { weekday: "short", day: "numeric", month: "short" });
@@ -238,6 +239,11 @@
       if (o) {
         if (ex.kind === "kg") ex.targetKg = o.targetKg;
         else if (keepRanges) { ex.repMin = o.repMin; ex.repMax = o.repMax; }
+        if (o.deloaded) {
+          if (ex.kind === "kg") ex.targetKg = o.baseKg;
+          ex.note = "กลับมาใช้น้ำหนักปกติหลังสัปดาห์พักฟื้น";
+          return;
+        }
       }
       const lg = byEx[ex.id];
       if (lg && o) {
@@ -251,6 +257,7 @@
   }
   const trimAccessories = np => np.days.forEach(d => d.exercises.forEach((e, i) => { if (i >= 2) e.sets = Math.max(2, e.sets - 1); }));
   const deloadPlan = np => np.days.forEach(d => d.exercises.forEach(e => {
+    e.deloaded = true; e.baseKg = e.targetKg;
     e.sets = Math.max(2, e.sets - 1);
     if (e.kind === "kg" && e.targetKg > 0) e.targetKg = rnd(e.targetKg * 0.9, e.targetKg >= 20 ? 2.5 : 1);
   }));
@@ -468,6 +475,7 @@
       h("button", { class: "btn primary", onclick: () => { day.short = true; save(); closeSheet(); render(); toast("ปรับเป็นโหมดฝึกสั้น 3 ท่าหลักแล้ว"); } }, "ฝึกสั้นลง (3 ท่าหลัก)"),
       h("button", { class: "btn", onclick: () => {
         const nx = S.plan.days[day.idx + 1];
+        if (S.logs.some(l => l.date === day.date)) { msg.textContent = "ย้ายไม่ได้ เพราะวันนี้บันทึกผลไปแล้ว ลองฝึกสั้นลงหรือจบการฝึกแทน"; return; }
         if (!nx || nx.status) { msg.textContent = "ย้ายไม่ได้ในวันสุดท้ายของสัปดาห์ ลองฝึกสั้นลงหรือข้ามวันนี้แทน"; return; }
         ["type", "key", "title", "exercises", "short"].forEach(f => { const t = day[f]; day[f] = nx[f]; nx[f] = t; });
         save(); closeSheet(); render(); toast("ย้ายตารางไปพรุ่งนี้แล้ว");
@@ -608,7 +616,7 @@
     const box = h("div", { class: "stack chat" });
     const list = h("div", { class: "msgs", id: "msgs" });
     const mode = h("p", { class: "muted small", id: "chat-mode" });
-    const setMode = () => { mode.textContent = apiMode === "ai" ? "โค้ช AI ภาษาไทย" : apiMode === "local" ? "โหมดออฟไลน์: ตอบจากกฎพื้นฐานของโค้ช (ยังไม่ได้เปิดใช้ AI)" : ""; };
+    const setMode = () => { mode.textContent = apiMode === "ai" ? "โค้ช AI ภาษาไทย · ข้อความและสรุปแผนฝึกของคุณถูกส่งไปประมวลผลบนเซิร์ฟเวอร์เพื่อตอบคำถาม" : apiMode === "local" ? "โหมดออฟไลน์: ตอบจากกฎพื้นฐานของโค้ช (ยังไม่ได้เปิดใช้ AI)" : ""; };
     const paint = () => {
       list.replaceChildren(...S.chat.map(m => h("div", { class: "msg " + (m.role === "user" ? "u" : "b") }, m.content)));
       if (!S.chat.length) list.append(h("div", { class: "msg b" }, "สวัสดีครับ ผมโค้ช Tyler ถามเรื่องการฝึก น้ำหนัก หรือแผนวันนี้ได้เลย"));

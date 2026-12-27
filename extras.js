@@ -20,7 +20,7 @@
 
   /* ---------------- Workout log ---------------- */
   let log = store.get("pervo_log", []);
-  $("log-date").value = new Date().toLocaleDateString("en-CA");
+  { const t = new Date(), z = n => String(n).padStart(2, "0"); $("log-date").value = `${t.getFullYear()}-${z(t.getMonth() + 1)}-${z(t.getDate())}`; }
 
   function renderLog() {
     const names = [...new Set(log.map(x => x.exercise))].sort();

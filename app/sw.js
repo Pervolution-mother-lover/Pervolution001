@@ -1,5 +1,5 @@
 // Pervolution app service worker: offline app shell. Bump VERSION when files change.
-const VERSION = "pervo-app-v1";
+const VERSION = "pervo-app-v2";
 const SHELL = ["/app/", "/app/app.css", "/app/app.js", "/app/manifest.webmanifest", "/app/icon-192.png", "/app/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -14,8 +14,8 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(VERSION).then(c => c.put("/app/", cp)); return res; }).catch(() => caches.match("/app/")));
     return;
   }
-  e.respondWith(caches.match(r).then(hit => {
-    const net = fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(VERSION).then(c => c.put(r, cp)); } return res; }).catch(() => hit);
-    return hit || net;
-  }));
+  e.respondWith(fetch(r).then(res => {
+    if (res.ok) { const cp = res.clone(); caches.open(VERSION).then(c => c.put(r, cp)); }
+    return res;
+  }).catch(() => caches.match(r)));
 });
