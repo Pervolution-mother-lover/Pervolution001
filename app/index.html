@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pervolution โค้ช - แผนฝึกวันนี้ ปรับตามผลจริง</title>
+<meta name="description" content="เปิดแล้วรู้ทันทีว่าวันนี้ควรฝึกอะไร แผนฝึก 7 วันตามเป้าหมาย เวลา และอุปกรณ์ของคุณ บันทึกน้ำหนักและความหนัก แล้วปรับแผนสัปดาห์ถัดไปให้อัตโนมัติ">
+<link rel="canonical" href="https://pervolution001.vercel.app/app/">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/app/icon-192.png">
+<link rel="apple-touch-icon" href="/app/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pervolution">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🏋️ PERVOLUTION</div>
+  <div id="weekBadge" class="badge"></div>
+</header>
+<main id="view" aria-live="polite"></main>
+<nav class="tabs" id="tabs" hidden>
+  <button data-tab="today" class="on"><span>🔥</span>วันนี้</button>
+  <button data-tab="plan"><span>🗓️</span>แผน</button>
+  <button data-tab="stats"><span>📈</span>สถิติ</button>
+  <button data-tab="coach"><span>💬</span>โค้ช</button>
+</nav>
+<div id="sheet" class="sheet" hidden></div>
+<noscript><p style="padding:16px">ต้องเปิด JavaScript เพื่อใช้งานแอปนี้</p></noscript>
+<script src="/app/app.js"></script>
+</body>
+</html>
